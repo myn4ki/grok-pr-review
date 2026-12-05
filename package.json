@@ -1,0 +1,29 @@
+{
+  "name": "grok-pr-review",
+  "version": "1.0.0",
+  "description": "GitHub Action that reviews pull requests with Grok (xAI).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "grok",
+    "xai",
+    "github-action",
+    "code-review",
+    "pull-request"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myn4ki/grok-pr-review.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/myn4ki/grok-pr-review#readme",
+  "bugs": {
+    "url": "https://github.com/myn4ki/grok-pr-review/issues"
+  }
+}

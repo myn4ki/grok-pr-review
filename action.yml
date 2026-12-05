@@ -1,0 +1,42 @@
+name: Grok PR Review
+description: Automatic pull request code review powered by Grok (xAI).
+branding:
+  icon: eye
+  color: gray-dark
+
+inputs:
+  xai-api-key:
+    description: xAI API key. Store it as a repository secret (e.g. XAI_API_KEY).
+    required: true
+  github-token:
+    description: Token used to read the pull request and post the review comment.
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: Grok model id.
+    required: false
+    default: grok-4.7
+  language:
+    description: Language of the review (English, Vietnamese, Japanese, ...).
+    required: false
+    default: English
+  max-diff-chars:
+    description: Maximum number of diff characters sent to Grok.
+    required: false
+    default: "60000"
+  exclude:
+    description: Comma-separated file patterns to skip.
+    required: false
+    default: "package-lock.json,yarn.lock,pnpm-lock.yaml,*.min.js,*.map,dist/**"
+  extra-instructions:
+    description: Extra guidance for the reviewer, such as team conventions or focus areas.
+    required: false
+    default: ""
+
+outputs:
+  comment-url:
+    description: URL of the review comment.
+
+runs:
+  using: node24
+  main: src/index.js
